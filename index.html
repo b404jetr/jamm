@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangalore Jam Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon">🎸</span>
+        <div>
+          <h1>Bangalore Jam Finder</h1>
+          <p class="tagline">Find fellow musicians to jam with, namma Bengaluru style.</p>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="musicians">Find Musicians</button>
+        <button class="tab-btn" data-tab="sessions">Jam Sessions</button>
+        <button class="tab-btn" data-tab="join">Join / Post</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- MUSICIANS TAB -->
+    <section id="tab-musicians" class="tab-panel active">
+      <div class="panel-head">
+        <h2>Musicians looking to jam</h2>
+        <p class="muted">Browse the directory, filter by instrument, genre or area, and reach out.</p>
+      </div>
+
+      <div class="filters">
+        <input type="text" id="musicianSearch" class="text-input" placeholder="Search by name, instrument, genre, area..." />
+        <select id="filterInstrument" class="select-input">
+          <option value="">All instruments</option>
+        </select>
+        <select id="filterGenre" class="select-input">
+          <option value="">All genres</option>
+        </select>
+        <select id="filterArea" class="select-input">
+          <option value="">All areas</option>
+        </select>
+        <button id="clearFilters" class="btn btn-ghost">Clear</button>
+      </div>
+
+      <div id="musicianCount" class="result-count"></div>
+      <div id="musicianGrid" class="cards"></div>
+      <div id="musicianEmpty" class="empty-state" hidden>
+        <p>No musicians match those filters yet. Try clearing filters, or be the first to <a href="#" data-goto="join">add yourself</a>.</p>
+      </div>
+    </section>
+
+    <!-- SESSIONS TAB -->
+    <section id="tab-sessions" class="tab-panel">
+      <div class="panel-head">
+        <h2>Upcoming jam sessions</h2>
+        <p class="muted">Open meetups anyone can show up to &mdash; parks, jam rooms, studios.</p>
+      </div>
+
+      <div id="sessionList" class="session-list"></div>
+      <div id="sessionEmpty" class="empty-state" hidden>
+        <p>No jam sessions posted yet. <a href="#" data-goto="join">Post one</a> and see who turns up.</p>
+      </div>
+    </section>
+
+    <!-- JOIN / POST TAB -->
+    <section id="tab-join" class="tab-panel">
+      <div class="panel-head">
+        <h2>Add yourself or post a session</h2>
+        <p class="muted">Everything here is stored in your browser only (no account needed, no server).</p>
+      </div>
+
+      <div class="forms-grid">
+
+        <form id="musicianForm" class="card form-card">
+          <h3>🎤 Add yourself as a musician</h3>
+
+          <label class="field">
+            <span>Name</span>
+            <input type="text" id="mName" required placeholder="e.g. Aditi" />
+          </label>
+
+          <label class="field">
+            <span>Instrument(s) &mdash; comma separated</span>
+            <input type="text" id="mInstruments" required placeholder="e.g. Guitar, Vocals" />
+          </label>
+
+          <label class="field">
+            <span>Genre(s) &mdash; comma separated</span>
+            <input type="text" id="mGenres" required placeholder="e.g. Rock, Blues, Indian Classical" />
+          </label>
+
+          <label class="field">
+            <span>Area in Bangalore</span>
+            <input type="text" id="mArea" required placeholder="e.g. HSR Layout" />
+          </label>
+
+          <label class="field">
+            <span>Experience level</span>
+            <select id="mLevel">
+              <option>Beginner</option>
+              <option selected>Intermediate</option>
+              <option>Advanced</option>
+              <option>Professional</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Short bio (optional)</span>
+            <textarea id="mBio" rows="3" placeholder="Been playing for 3 years, love writing originals..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Contact (DM handle, email, etc.)</span>
+            <input type="text" id="mContact" required placeholder="e.g. @yourhandle or email" />
+          </label>
+
+          <button type="submit" class="btn btn-primary">Add me to the directory</button>
+          <p class="form-note">This is saved locally in your browser (localStorage), just like a demo directory &mdash; nothing is sent anywhere.</p>
+        </form>
+
+        <form id="sessionForm" class="card form-card">
+          <h3>📅 Post a jam session</h3>
+
+          <label class="field">
+            <span>Title</span>
+            <input type="text" id="sTitle" required placeholder="e.g. Sunday acoustic jam" />
+          </label>
+
+          <label class="field">
+            <span>Location</span>
+            <input type="text" id="sLocation" required placeholder="e.g. Cubbon Park / a jam room in Indiranagar" />
+          </label>
+
+          <label class="field two-col">
+            <span>Date</span>
+            <input type="date" id="sDate" required />
+          </label>
+
+          <label class="field two-col">
+            <span>Time</span>
+            <input type="time" id="sTime" required />
+          </label>
+
+          <label class="field">
+            <span>Looking for (optional)</span>
+            <input type="text" id="sLookingFor" placeholder="e.g. Drummer &amp; bassist" />
+          </label>
+
+          <label class="field">
+            <span>Description</span>
+            <textarea id="sDescription" rows="3" placeholder="What kind of music, skill level, gear available..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Your name / contact</span>
+            <input type="text" id="sHost" required placeholder="e.g. Rahul, DM on Instagram @handle" />
+          </label>
+
+          <button type="submit" class="btn btn-primary">Post jam session</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Built for the Bangalore music community &mdash; inspired by musicians looking for jam buddies on r/bangalore. Data lives only in your browser.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
